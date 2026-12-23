@@ -1,6 +1,9 @@
 using System.Text;
+using BookingApp.BLL.Services;
 using BookingApp.DAL.Context;
 using BookingApp.DAL.Entities;
+using BookingApp.DAL.Repositories.Implementations;
+using BookingApp.DAL.Repositories.Interfaces;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -28,6 +31,8 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJw
 });
 builder.Services.AddAuthorization();
 builder.Services.AddControllers();
+builder.Services.AddScoped<IAuthService, AuthService>();
+builder.Services.AddScoped<IUserRepository, UserRepository>();
 var app = builder.Build();
 
 using (var scope = app.Services.CreateScope())
