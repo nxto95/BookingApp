@@ -1,13 +1,11 @@
 // | Booking | Id, TimeSlotId, UserId, Status, CreatedAt, CancelledAt |
 
+using BookingApp.DAL.Enums;
+
 namespace BookingApp.DAL.Entities
 {
 
-    public enum BookingStatus
-    {
-        Active,
-        Cancelled
-    }
+
     public class Booking
     {
         public int Id { get; set; }
