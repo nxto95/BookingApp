@@ -7,7 +7,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.IdentityModel.JsonWebTokens;
 using Microsoft.IdentityModel.Tokens;
 
-namespace BookingApp.BLL.Services;
+namespace BookingApp.BLL.Services.Implementations;
 
 public class AuthService(
     UserManager<ApplicationUser> users,

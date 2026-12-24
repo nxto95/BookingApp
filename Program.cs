@@ -1,5 +1,6 @@
 using System.Text;
 using BookingApp.BLL.Services;
+using BookingApp.BLL.Services.Implementations;
 using BookingApp.DAL.Context;
 using BookingApp.DAL.Entities;
 using BookingApp.DAL.Repositories.Implementations;
@@ -29,10 +30,18 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJw
         RoleClaimType = "role"
     };
 });
+
 builder.Services.AddAuthorization();
 builder.Services.AddControllers();
 builder.Services.AddScoped<IAuthService, AuthService>();
+builder.Services.AddScoped<IResourceService, ResourceService>();
+builder.Services.AddScoped<IBookingService, BookingService>();
+builder.Services.AddScoped<ITimeSlotService, TimeSlotService>();
 builder.Services.AddScoped<IUserRepository, UserRepository>();
+builder.Services.AddScoped<IResourceRepository, ResourceRepository>();
+builder.Services.AddScoped<IBookingRepository, BookingRepository>();
+builder.Services.AddScoped<ITimeSlotRepository, TimeSlotRepository>();
+
 var app = builder.Build();
 
 using (var scope = app.Services.CreateScope())
