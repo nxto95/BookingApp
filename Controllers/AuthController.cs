@@ -28,15 +28,8 @@ namespace BookingApp.Controllers
         [HttpPost("login")]
         public async Task<IActionResult> Login(UserSignInDto dto)
         {
-            try
-            {
-                string? result = await _authService.LoginAsync(dto);
-                return Ok(new { result });
-            }
-            catch (Exception ex)
-            {
-                return BadRequest(new { ex.Message });
-            }
+            var token = await _authService.LoginAsync(dto);
+            return token is null ? Unauthorized() : Ok(new { token });
         }
     }
 }
