@@ -1,9 +1,5 @@
+using System.ComponentModel.DataAnnotations;
 
-namespace BookingApp.BLL.Dtos
-{
-    public class UserSignInDto
-    {
-        public required string Email { get; set; }
-        public required string Password { get; set; }
-    }
-}
+public record UserSignInDto(
+    [Required, EmailAddress] string Email,
+    [Required] string Password);

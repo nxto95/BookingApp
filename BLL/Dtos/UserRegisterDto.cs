@@ -1,9 +1,6 @@
-namespace BookingApp.BLL.Dtos
-{
-    public class UserRegisterDto
-    {
-        public required string Username { get; set; }
-        public required string Email { get; set; }
-        public required string Password { get; set; }
-    }
-}
+using System.ComponentModel.DataAnnotations;
+
+public record UserRegisterDto(
+    [Required, StringLength(50, MinimumLength = 3)] string Username,
+    [Required, EmailAddress] string Email,
+    [Required, StringLength(100, MinimumLength = 6)] string Password);

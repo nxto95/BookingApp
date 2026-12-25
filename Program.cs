@@ -5,6 +5,7 @@ using BookingApp.DAL.Context;
 using BookingApp.DAL.Entities;
 using BookingApp.DAL.Repositories.Implementations;
 using BookingApp.DAL.Repositories.Interfaces;
+using BookingApp.Middleware;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -36,7 +37,6 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
         };
     });
 
-// Signing key, read from the final configuration
 builder.Services.AddOptions<JwtBearerOptions>(JwtBearerDefaults.AuthenticationScheme)
     .Configure<IConfiguration>((options, config) =>
         options.TokenValidationParameters.IssuerSigningKey =
@@ -44,6 +44,10 @@ builder.Services.AddOptions<JwtBearerOptions>(JwtBearerDefaults.AuthenticationSc
 
 builder.Services.AddAuthorization();
 builder.Services.AddControllers();
+
+// Error handling
+builder.Services.AddProblemDetails();
+builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 
 // Services
 builder.Services.AddScoped<IAuthService, AuthService>();
@@ -83,6 +87,9 @@ using (var scope = app.Services.CreateScope())
     }
 }
 
+// Pipeline
+app.UseExceptionHandler();
+app.UseStatusCodePages();
 app.UseHttpsRedirection();
 app.UseAuthentication();
 app.UseAuthorization();
